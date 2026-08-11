@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>RQStore - Shop Rent</title>
+
+<link
+    rel="stylesheet"
+    href="style.css"
+>
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="tabs">
+
+        <div class="brand">
+
+            <span class="brand-mark">§</span>
+
+            <span class="brand-text">
+                RQStore
+            </span>
+
+        </div>
+
+
+        <!-- GUEST -->
+
+        <div
+            class="tab-group"
+            id="guest-tabs"
+        >
+
+            <button
+                class="tab"
+                data-view="signup"
+            >
+                01 · Sign up
+            </button>
+
+
+            <button
+                class="tab"
+                data-view="login"
+            >
+                02 · Log in
+            </button>
+
+        </div>
+
+
+        <!-- AUTHENTICATED -->
+
+        <div
+            class="tab-group"
+            id="auth-tabs"
+            hidden
+        >
+
+            <button
+                class="tab"
+                data-view="shops"
+            >
+                03 · Shops
+            </button>
+
+
+            <button
+                class="tab"
+                data-view="rent"
+            >
+                04 · Rent
+            </button>
+
+
+            <button
+                class="tab"
+                data-view="search"
+            >
+                05 · Search
+            </button>
+
+        </div>
+
+
+        <!-- USER -->
+
+        <div
+            class="who"
+            id="who"
+            hidden
+        >
+
+            <div
+                class="who-name"
+                id="who-name"
+            ></div>
+
+
+            <button
+                class="who-logout"
+                id="btn-logout"
+            >
+                Log out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="stage">
+
+
+        <div
+            class="flash"
+            id="flash"
+            hidden
+        ></div>
+
+
+        <!-- =================================================
+             SIGNUP
+        ================================================== -->
+
+        <section
+            class="view"
+            id="view-signup"
+        >
+
+            <header class="view-head">
+
+                <span class="eyebrow">
+                    Entry 01
+                </span>
+
+                <h1>
+                    Create account
+                </h1>
+
+                <p class="sub">
+                    Create an account to manage shop rent.
+                </p>
+
+            </header>
+
+
+            <form
+                id="form-signup"
+                class="card"
+            >
+
+                <label>
+                    Name
+
+                    <input
+                        type="text"
+                        name="name"
+                        required
+                    >
+                </label>
+
+
+                <label>
+                    Father's name
+
+                    <input
+                        type="text"
+                        name="father_name"
+                        required
+                    >
+                </label>
+
+
+                <label>
+                    ID number
+
+                    <input
+                        type="text"
+                        name="id_number"
+                        required
+                    >
+                </label>
+
+
+                <label>
+                    Reference code
+
+                    <input
+                        type="text"
+                        name="ref_code"
+                        required
+                    >
+                </label>
+
+
+                <label>
+                    Password
+
+                    <input
+                        type="password"
+                        name="password"
+                        required
+                    >
+                </label>
+
+
+                <button type="submit">
+                    Create account
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- =================================================
+             LOGIN
+        ================================================== -->
+
+        <section
+            class="view"
+            id="view-login"
+        >
+
+            <header class="view-head">
+
+                <span class="eyebrow">
+                    Entry 02
+                </span>
+
+                <h1>
+                    Log in
+                </h1>
+
+                <p class="sub">
+                    Login to manage shops and rent.
+                </p>
+
+            </header>
+
+
+            <form
+                id="form-login"
+                class="card"
+            >
+
+                <label>
+                    Name
+
+                    <input
+                        type="text"
+                        name="name"
+                        required
+                    >
+                </label>
+
+
+                <label>
+                    Password
+
+                    <input
+                        type="password"
+                        name="password"
+                        required
+                    >
+                </label>
+
+
+                <button type="submit">
+                    Log in
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- =================================================
+             SHOPS
+        ================================================== -->
+
+        <section
+            class="view"
+            id="view-shops"
+        >
+
+            <header class="view-head">
+
+                <span class="eyebrow">
+                    Entry 03
+                </span>
+
+                <h1>
+                    Shops
+                </h1>
+
+                <p class="sub">
+                    Add and manage your rented shops.
+                </p>
+
+            </header>
+
+
+            <form
+                id="form-shop"
+                class="card grid"
+            >
+
+                <label>
+                    Shop detail / Shop name
+
+                    <input
+                        type="text"
+                        name="shop_name"
+                        placeholder="Shop 1"
+                        required
+                    >
+                </label>
+
+
+                <label>
+                    Rent per month
+
+                    <input
+                        type="number"
+                        step="0.01"
+                        name="rent_per_month"
+                        placeholder="25000"
+                        required
+                    >
+                </label>
+
+
+                <label>
+                    Shopkeeper name
+
+                    <input
+                        type="text"
+                        name="shopkeeper_name"
+                        placeholder="Ali"
+                        required
+                    >
+                </label>
+
+
+                <label>
+                    Shopkeeper ID
+
+                    <input
+                        type="text"
+                        name="shopkeeper_id"
+                        placeholder="ID number"
+                        required
+                    >
+                </label>
+
+
+                <label>
+                    Father's name
+
+                    <input
+                        type="text"
+                        name="father_name"
+                        required
+                    >
+                </label>
+
+
+                <label>
+                    Mobile
+
+                    <input
+                        type="text"
+                        name="mobile"
+                        placeholder="07..."
+                        required
+                    >
+                </label>
+
+
+                <button type="submit">
+                    Add shop
+                </button>
+
+            </form>
+
+
+            <div class="table-wrap">
+
+                <h2>
+                    Shop list
+                </h2>
+
+
+                <table id="table-shops">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Shop
+                            </th>
+
+                            <th>
+                                Rent / Month
+                            </th>
+
+                            <th>
+                                Shopkeeper
+                            </th>
+
+                            <th>
+                                ID
+                            </th>
+
+                            <th>
+                                Father
+                            </th>
+
+                            <th>
+                                Mobile
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             RENT
+        ================================================== -->
+
+        <section
+            class="view"
+            id="view-rent"
+        >
+
+            <header class="view-head">
+
+                <span class="eyebrow">
+                    Entry 04
+                </span>
+
+                <h1>
+                    Monthly rent
+                </h1>
+
+                <p class="sub">
+                    Record the rent paid for a specific month.
+                </p>
+
+            </header>
+
+
+            <form
+                id="form-rent"
+                class="card grid"
+            >
+
+                <label>
+                    Shop
+
+                    <select
+                        name="shop_id"
+                        id="rent-shop"
+                        required
+                    >
+
+                        <option value="">
+                            Select shop
+                        </option>
+
+                    </select>
+
+                </label>
+
+
+                <label>
+                    Month
+
+                    <select
+                        name="month"
+                        required
+                    >
+
+                        <option value="">
+                            Select month
+                        </option>
+
+                        <option>Jan</option>
+                        <option>Feb</option>
+                        <option>Mar</option>
+                        <option>Apr</option>
+                        <option>May</option>
+                        <option>Jun</option>
+                        <option>Jul</option>
+                        <option>Aug</option>
+                        <option>Sep</option>
+                        <option>Oct</option>
+                        <option>Nov</option>
+                        <option>Dec</option>
+
+                    </select>
+
+                </label>
+
+
+                <label>
+                    Year
+
+                    <input
+                        type="number"
+                        name="year"
+                        id="rent-year"
+                        required
+                    >
+
+                </label>
+
+
+                <label>
+                    Rent per month
+
+                    <input
+                        type="text"
+                        id="rent-display"
+                        readonly
+                    >
+
+                </label>
+
+
+                <label>
+                    Paid rent
+
+                    <input
+                        type="number"
+                        step="0.01"
+                        name="paid_amount"
+                        value="0"
+                        required
+                    >
+
+                </label>
+
+
+                <div
+                    class="hint"
+                    id="rent-calculation"
+                >
+                    Remainder: —
+                </div>
+
+
+                <button type="submit">
+                    Save rent
+                </button>
+
+            </form>
+
+
+            <div class="table-wrap">
+
+                <h2>
+                    Rent history
+                </h2>
+
+
+                <table id="table-rent">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Month
+                            </th>
+
+                            <th>
+                                Year
+                            </th>
+
+                            <th>
+                                Rent
+                            </th>
+
+                            <th>
+                                Paid
+                            </th>
+
+                            <th>
+                                Remainder
+                            </th>
+
+                            <th>
+                                Entered by
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody></tbody>
+
+                </table>
+
+
+                <div class="rent-total">
+
+                    <strong>
+                        Total Rent:
+                    </strong>
+
+                    <span id="total-rent">
+                        0.00
+                    </span>
+
+
+                    <strong>
+                        Total Paid:
+                    </strong>
+
+                    <span id="total-paid">
+                        0.00
+                    </span>
+
+
+                    <strong>
+                        Total Remainder:
+                    </strong>
+
+                    <span id="total-remainder">
+                        0.00
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             SEARCH
+        ================================================== -->
+
+        <section
+            class="view"
+            id="view-search"
+        >
+
+            <header class="view-head">
+
+                <span class="eyebrow">
+                    Entry 05
+                </span>
+
+                <h1>
+                    Search shops
+                </h1>
+
+                <p class="sub">
+                    Search by shop, shopkeeper, ID or mobile.
+                </p>
+
+            </header>
+
+
+            <form
+                id="form-search"
+                class="card"
+            >
+
+                <label>
+                    Search
+
+                    <input
+                        type="text"
+                        name="q"
+                        placeholder="Shop 1, Ali, ID or mobile..."
+                    >
+
+                </label>
+
+
+                <button type="submit">
+                    Search
+                </button>
+
+            </form>
+
+
+            <div
+                id="search-results"
+            ></div>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+<script src="app.js"></script>
+
+</body>
+</html>
