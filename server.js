@@ -17,7 +17,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 const SIGNUP_REF_CODE =
-    process.env.SIGNUP_REF_CODE || 'xRQ2693';
+    process.env.SIGNUP_REF_CODE || 'xFE2687';
 
 
 // ============================================================
@@ -161,7 +161,7 @@ app.post('/api/signup', async (req, res) => {
                 SELECT id
                 FROM users
                 WHERE id_number=?
-                   OR name=?
+                  
                 `,
                 [
                     id_number,
@@ -633,31 +633,32 @@ app.get(
 
 
             const [[totals]] =
-                await pool.query(
-                    `
-                    SELECT
+    await pool.query(
+        `
+            SELECT
 
-                        COALESCE(
-                            SUM(rent_amount),
-                            0
-                        ) AS total_rent,
+                COALESCE(
+                    SUM(rent_amount),
+                    0
+                ) AS total_rent,
 
-                        COALESCE(
-                            SUM(paid_amount),
-                            0
-                        ) AS total_paid,
+                COALESCE(
+                    SUM(paid_amount),
+                    0
+                ) AS total_paid,
 
-                        COALESCE(
-                            SUM(remainder),
-                            0
-                        ) AS total_remainder
+                (
+                    COALESCE(SUM(rent_amount), 0)
+                    -
+                    COALESCE(SUM(paid_amount), 0)
+                ) AS total_remainder
 
-                    FROM rent_payments
+            FROM rent_payments
 
-                    WHERE shop_id=?
-                    `,
-                    [shopId]
-                );
+            WHERE shop_id=?
+        `,
+        [shopId]
+    );
 
 
             res.json({
@@ -976,10 +977,11 @@ app.get(
                             0
                         ) AS total_paid,
 
-                        COALESCE(
-                            SUM(remainder),
-                            0
-                        ) AS total_remainder
+                       (
+    COALESCE(SUM(rent_amount), 0)
+    -
+    COALESCE(SUM(paid_amount), 0)
+) AS total_remainder
 
                     FROM rent_payments
 
